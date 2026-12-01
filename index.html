@@ -1501,7 +1501,7 @@ em.pnadd,b.pnadd{font-style:normal;font-size:.625rem;font-weight:700;color:#fff;
 .flh{display:flex;align-items:baseline;gap:8px}.fln{flex:1;min-width:0;font-size:.875rem;color:var(--muted)}.fln b{color:var(--ink);font-size:1.0625rem}.flt{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.5rem;color:var(--accent)}
 .flbar{display:flex;gap:3px;height:8px;margin:8px 0 6px}.flbar i{display:block;border-radius:4px;background:var(--tint)}.flbar i.dn{background:color-mix(in srgb,var(--accent) 35%,var(--tint))}.flbar i.on{background:var(--accent)}
 .flsub{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8125rem;color:var(--muted)}.flw{color:var(--warn);font-weight:700}
-.tcev{display:block;font-size:.72em;line-height:1.2;margin-top:2px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kkrow .btn.kk{background:#FEE500;color:#191600;border-color:#F2D900}.kkrow .btn.kk.off{opacity:.45}.kkrow .kkn{margin:4px 0 0}.cevl{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.cev{display:block;text-align:left;background:none;border:0;padding:6px 2px;font:inherit;color:inherit;border-top:1px dashed var(--line)}.cev:first-of-type{border-top:0}.cev.done{opacity:.55;text-decoration:line-through}.cev small{color:var(--muted)}.wsatt{display:flex;flex-direction:column;gap:8px}.wsatt .btn{width:100%}.flsheetnow [data-flmore]{display:none!important}#sheetBox .flsheetnow~.flctl{display:none}.flbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.flbtns .btn{flex:1 1 0;min-width:0}.flbtns [data-flfit]{flex:1 1 100%}.flbtns [data-flmore]{flex:0 0 44px}
+.tcev{display:block;font-size:.72em;line-height:1.2;margin-top:2px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kkrow .btn.kk{background:#FEE500;color:#191600;border-color:#F2D900}.kkrow .btn.kk.off{opacity:.45}.kkrow .kkn{margin:4px 0 0}.mvslots{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.mvslot{flex:0 0 auto;min-width:64px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-size:.82em;line-height:1.2}.mvslot small{color:var(--muted);font-size:.85em}.mvslot.free{border-style:dashed}.mvslot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.mvslot[aria-pressed="true"] small{color:#fff}.mvslot.me{opacity:.45}.cevl{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.cev{display:block;text-align:left;background:none;border:0;padding:6px 2px;font:inherit;color:inherit;border-top:1px dashed var(--line)}.cev:first-of-type{border-top:0}.cev.done{opacity:.55;text-decoration:line-through}.cev small{color:var(--muted)}.wsatt{display:flex;flex-direction:column;gap:8px}.wsatt .btn{width:100%}.flsheetnow [data-flmore]{display:none!important}#sheetBox .flsheetnow~.flctl{display:none}.flbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.flbtns .btn{flex:1 1 0;min-width:0}.flbtns [data-flfit]{flex:1 1 100%}.flbtns [data-flmore]{flex:0 0 44px}
 html.flowflash .flowbox,html.flowflash .flpill{animation:flfl .45s 3}
 @keyframes flfl{50%{background:var(--accent);color:#fff}}
 .flpill{position:fixed;left:12px;bottom:calc(var(--nav-h,50px) + env(safe-area-inset-bottom) + 12px);z-index:790;border:0;border-radius:999px;padding:10px 14px;background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);font:inherit;font-size:.875rem;display:flex;gap:6px;align-items:center;max-width:62vw}
@@ -2027,7 +2027,7 @@ em.pnfl{font-style:normal;font-size:.75rem;margin-left:4px}
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const APP_NAME="교사의 생활", APP_VERSION="5.94.0", APP_DATE="2026-10-29", APP_MAKER="물리공작소";
+const APP_NAME="교사의 생활", APP_VERSION="5.94.1", APP_DATE="2026-10-29", APP_MAKER="물리공작소";
 const OFFICIAL_URL="https://san2sul.github.io/teachers-life/";
 function isOfficial(){try{const h=location.hostname,pr=location.protocol;if(pr==="file:")return true;if(h==="san2sul.github.io")return location.pathname.startsWith("/teachers-life");return h==="localhost"||h==="127.0.0.1"||h==="[::1]"||/\.(test|localhost)$/.test(h)}catch(e){return true}}
 const AM_ICON={stu:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',att:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',obs:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',write:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',task:'<path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/>',sign:'<path d="M3 17c3-4 5-9 7-9s-1 8 2 8 3-4 5-4 2 3 4 3"/><path d="M3 21h18"/>'};
@@ -2039,6 +2039,7 @@ const AM_SEC=[{k:"ev",l:"평가",ic:"task",subs:[["m","task","평가 점수"],["
   {k:"rec",l:"기록",ic:"write",subs:[["w","stu","생활 기록"],["w","meet","업무 기록"],["w","day","일상 기록"]]},
   {k:"stu",l:"학생 정보",ic:"stu",subs:[["s","stu","학생 정보"]]}];
 const VERSIONS=[
+  {v:"5.94.1",date:"2026-12-01",items:["수업 옮기기 · 맞바꾸기를 날짜와 시간 한 번에: 시간표 칸 창에 ‘↪ 다른 날짜 · 시간으로 옮기기 · 맞바꾸기’를 바로 둠(수업 변동 창을 거치지 않음)", "옮길 날짜를 고르면 그날의 교시가 시간 단추(1교시 09:00 · 빈 시간 / 수업 이름)로 나와 한 번 눌러 자리를 정함. 교시 고르기에도 시작 시각이 함께 나오고, 아래 요약에 옮겨 갈 시각(예: 10:00~10:50)까지 보임", "차 있는 시간을 고르면 예전처럼 맞바꾸기 · 그 수업 휴강 · 그 수업도 다른 자리로를 고름(밀려난 수업의 자리도 시간 단추로)"]},
   {v:"5.94.0",date:"2026-11-15",items:["카카오톡으로 보내기(연락 → 골라 연락): ‘💬 카카오톡 단톡방에’는 글을 한 번 공유 — 카카오톡이 열리면 단톡방을 고름. ‘💬 카카오톡 개인톡’은 고른 사람마다 이름이 들어간 글을 한 명씩 공유 — 그 사람과의 대화방을 고름. 전화번호가 없어도 됨(선생님 카카오톡 계정으로 보냄)", "공유가 안 되는 기기(컴퓨터 등)에서는 글을 복사해 두니 카카오톡에 붙여 넣기", "고침(아이폰): 키보드를 닫은 뒤 아래 메뉴 줄이 화면 가운데로 떠올라 멈추고 화면을 가리던 것 — 아이폰이 화면 틀을 줄인 채 두는 문제를 앱이 알아채 메뉴 줄을 보이는 화면 맨 아래로 다시 붙임. 글을 쓰는 동안(키보드가 떠 있는 동안)은 아래 메뉴를 숨김", "고침(아이폰): 같은 까닭으로 창(과제 · 기록 쓰기 등)이 화면 위쪽에 반만 보이던 것 — 보이는 영역에 다시 맞춤"]},
   {v:"5.93.5",date:"2026-11-11",items:["시간표 칸에서 일정 넣기: 빈 칸(공강 · 수업 없는 정규 시간)을 누르면 ‘📅 이 시간에 일정 넣기 (학생 면담 · 상담 등)’가 맨 앞 — 그 날짜 · 그 교시 시간이 미리 채워진 일정 창(분류: 학생 면담)", "수업 칸 창에도 ‘📅 이 시간에 일정 넣기’(그 학급이 미리 골라짐) — 출석 · 수업 변동 단추는 그대로", "칸 창에 ‘이 시간 일정’ 목록 · 눌러서 고치기, 시간표 칸에도 📅 일정 표시(1개면 제목, 여러 개면 수)"]},
   {v:"5.93.4",date:"2026-11-10",items:["고침: 시간표 칸 · 오늘 화면 수업 줄에서 ‘출석 체크 이어서 하기’(또는 출석 시작)를 누르면, 마지막에 기록 메뉴를 썼을 때 그 반 출석부가 아니라 기록 화면이 열리던 것 — 이제 늘 그 반 출석부로", "같은 문제: 날짜별 출석 표의 날짜 · 출결 알림 띠의 ‘열기’도 출석부로"]},
@@ -4345,13 +4346,13 @@ function cellMenu(t,d,p,date){
     ${cl&&c.subject?flowCellHTML(flowCellX(t,d,p,date,c,cl)):""}
     ${memoHTML(t,d,p,date,c,cl)}
     ${cellEvHTML(date,r)}
-    <div class="row2" style="flex-direction:column"><button class="btn" type="button" id="cmEv">📅 이 시간에 일정 넣기 (학생 면담 등)</button><button class="btn" type="button" id="cmChg">${cg&&cg.scope==="cell"?"수업 변동 고치기·취소":"수업 변동 (휴강·맞바꾸기·장소 변경)"}</button></div>
+    <div class="row2" style="flex-direction:column"><button class="btn" type="button" id="cmEv">📅 이 시간에 일정 넣기 (학생 면담 등)</button>${!cg||!cg.mv?`<button class="btn" type="button" id="cmMv">↪ 다른 날짜 · 시간으로 옮기기 · 맞바꾸기</button>`:""}<button class="btn" type="button" id="cmChg">${cg&&cg.scope==="cell"?"수업 변동 고치기·취소":"수업 변동 (휴강·장소 변경)"}</button></div>
     <div class="row2"><button class="btn" type="button" id="cmEdit">고정 칸 고치기</button><button class="btn pri" type="button" id="skNo">닫기</button></div>`;
   $("sheet").hidden=false;$("skNo").onclick=()=>{$("sheet").hidden=true;save();renderTT()};
   wireMemo(t,d,p,date,c,cl);wireCellEv(date,r,cl,()=>cellMenu(t,d,p,date));
   if($("cmFl"))$("cmFl").onclick=()=>{save();flowSheet(flowCellX(t,d,p,date,c,cl),()=>cellMenu(t,d,p,date))};
   $("cmEdit").onclick=()=>editCell(t,d,p);
-  $("cmChg").onclick=()=>{save();changeSheet(t,cg&&cg.scope==="cell"?{id:cg.id}:{d,p,date})};
+  $("cmChg").onclick=()=>{save();changeSheet(t,cg&&cg.scope==="cell"?{id:cg.id}:{d,p,date})};if($("cmMv"))$("cmMv").onclick=()=>{save();mvSheet(t,{date,p})};
   if(cl){
     $("cmAtt").onclick=()=>{$("sheet").hidden=true;startCellAttendance(t,d,p,date)};
     $("cmCall").onclick=()=>{$("sheet").hidden=true;if(S.active!==cl.id){S.active=cl.id;D=cl.data;selId=null}selDate=date;ctab="pick";PK.stu.cls=new Set([cl.id]);save();show("call")};
@@ -4461,12 +4462,12 @@ function mvSheet(t,o){/* o: {date,p} 원래 수업 */
     <p class="note">한 수업을 다른 날짜 · 교시로 옮깁니다. 출석 체크 · 수업 메모 · 진도 기록도 함께 옮겨집니다.</p>
     <div class="mvg"><div class="mvc"><div class="lb">옮기기 전 (원래 수업)</div><div class="mvr"><input class="fld" type="date" id="mvAd" aria-label="원래 수업 날짜"><select class="fld" id="mvAp" aria-label="원래 수업 교시">${P}</select></div><p class="mvi" id="mvAi"></p></div>
     <div class="mvarr" aria-hidden="true">↓</div>
-    <div class="mvc"><div class="lb">옮긴 뒤 (새 날짜 · 교시)</div><div class="mvr"><input class="fld" type="date" id="mvBd" aria-label="옮겨 갈 날짜"><select class="fld" id="mvBp" aria-label="옮겨 갈 교시">${P}</select></div><p class="mvi" id="mvBi"></p></div></div>
+    <div class="mvc"><div class="lb">옮긴 뒤 (새 날짜 · 시간)</div><div class="mvr"><input class="fld" type="date" id="mvBd" aria-label="옮겨 갈 날짜"><select class="fld" id="mvBp" aria-label="옮겨 갈 교시">${P}</select></div><div class="mvslots" id="mvBs" role="radiogroup" aria-label="옮겨 갈 시간"></div><p class="mvi" id="mvBi"></p></div></div>
     <div id="mvOpt" hidden><div class="lb" id="mvOptL"></div><div class="mvopts" role="radiogroup">
       <label class="mvo"><input type="radio" name="mvm" value="swap"><span><b>맞바꾸기</b><small id="mvOs"></small></span></label>
       <label class="mvo"><input type="radio" name="mvm" value="repl"><span><b>그 수업은 휴강(취소)</b><small id="mvOr"></small></span></label>
       <label class="mvo"><input type="radio" name="mvm" value="chain"><span><b>그 수업은 다른 날짜 · 교시로</b><small>아래에서 그 수업이 들어갈 자리를 고릅니다</small></span></label></div>
-      <div class="mvc" id="mvCbox" hidden><div class="lb">그 수업이 들어갈 자리</div><div class="mvr"><input class="fld" type="date" id="mvCd" aria-label="밀려난 수업의 날짜"><select class="fld" id="mvCp" aria-label="밀려난 수업의 교시">${P}</select></div><p class="mvi" id="mvCi"></p></div>
+      <div class="mvc" id="mvCbox" hidden><div class="lb">그 수업이 들어갈 자리</div><div class="mvr"><input class="fld" type="date" id="mvCd" aria-label="밀려난 수업의 날짜"><select class="fld" id="mvCp" aria-label="밀려난 수업의 교시">${P}</select></div><div class="mvslots" id="mvCs" role="radiogroup" aria-label="그 수업이 들어갈 시간"></div><p class="mvi" id="mvCi"></p></div>
       <p class="note sm">옮기기 자체를 그만두려면 <b>닫기</b>를 누르세요.</p></div>
     <p class="ttsum" id="mvSum"></p>
     <label class="lb" for="mvWhy">사유<input class="fld" id="mvWhy" list="dlMvWhy" placeholder="예: 수업 맞바꾸기, 출장" autocomplete="off"></label><datalist id="dlMvWhy">${reasons.map(x=>`<option value="${x}">`).join("")}</datalist>
@@ -4484,11 +4485,22 @@ function mvSheet(t,o){/* o: {date,p} 원래 수업 */
     else if(m==="repl"&&bRec)err=`그 자리의 수업에 이미 출석 · 메모 · 진도 기록(${bRec}개)이 있어 휴강으로 바꿀 수 없습니다. 맞바꾸기나 다른 자리로 옮기기를 고르세요.`;
     else if(m==="chain"){if(!ok(C))err="그 수업이 들어갈 날짜 · 교시를 확인하세요.";else if(same(C,A)||same(C,B))err="그 수업이 들어갈 자리는 두 자리와 달라야 합니다(원래 자리로 가려면 맞바꾸기).";else if(!isEmptyCell(cc))err=`${mvTxt(C)}에는 이미 수업(${desc(cc)})이 있습니다. 빈 시간을 고르세요.`}
     return{A,B,C,ca,cb,cc,err,m,occ,bRec}};
-  const paint=()=>{const r=read();$("mvAi").textContent=r.ca&&!isEmptyCell(r.ca)?desc(r.ca):"수업 없음";$("mvBi").textContent=r.occ?`${desc(r.cb)} 수업이 있음`:"빈 시간";
+  /* 5.94.1: 교시마다 시각을 함께 보이고, 날짜를 고르면 그날의 교시를 단추로(시각 · 빈 시간/수업) — 날짜와 시간을 한 번에 */
+  const tm=(date,p)=>{try{const w=ttRows(t,date).find(x=>x.p===p);return w?`${w.start}~${w.end}`:""}catch(e){return""}};
+  const opts=(di,pi)=>{const dt=$(di).value,sel=$(pi),v=sel.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(dt))return;
+    sel.innerHTML=[1,2,3,4,5,6,7].map(p=>{const h=tm(dt,p);return`<option value="${p}">${p}교시${h?` ${h.split("~")[0]}`:""}</option>`}).join("");sel.value=v};
+  const slots=(di,pi,box,skip)=>{const dt=$(di).value,el=$(box);if(!el)return;const d=dt?wdOf(dt):9;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)||d>4){el.innerHTML=`<span class="note sm">주말입니다. 다른 날짜를 고르세요.</span>`;return}
+    const cur=+$(pi).value;
+    el.innerHTML=ttRows(t,dt).filter(w=>w.p).map(w=>{const c=cellAt(t,d,w.p,dt),emp=isEmptyCell(c),me=skip&&skip.some(x=>x.date===dt&&x.p===w.p);
+      return`<button type="button" class="mvslot${emp?" free":""}${me?" me":""}" data-sp="${w.p}" aria-pressed="${w.p===cur}"${me?" disabled":""}><b>${w.p}교시</b><span>${w.start}</span><small>${me?"원래 자리":emp?"빈 시간":esc((c.subject||"").slice(0,6))}</small></button>`}).join("");
+    el.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{$(pi).value=b.dataset.sp;paint()})};
+  const paint0=()=>{opts("mvAd","mvAp");opts("mvBd","mvBp");opts("mvCd","mvCp");const A={date:$("mvAd").value,p:+$("mvAp").value};slots("mvBd","mvBp","mvBs",[A]);slots("mvCd","mvCp","mvCs",[A,{date:$("mvBd").value,p:+$("mvBp").value}])};
+  const paint=()=>{paint0();const r=read();$("mvAi").textContent=r.ca&&!isEmptyCell(r.ca)?desc(r.ca):"수업 없음";$("mvBi").textContent=r.occ?`${desc(r.cb)} 수업이 있음`:"빈 시간";
     $("mvOpt").hidden=!r.occ||!!(!ok(r.A)||isEmptyCell(r.ca)||same(r.A,r.B));
     if(r.occ){$("mvOptL").textContent=`${mvTxt(r.B)}의 ${desc(r.cb)} 수업은 어떻게 할까요?`;$("mvOs").textContent=`그 수업은 ${ok(r.A)?mvTxt(r.A):"원래 자리"}로`;$("mvOr").textContent=r.bRec?`기록 ${r.bRec}개가 있어 고를 수 없음`:"그 날 그 수업은 열리지 않음(휴강 표시)";
       $("mvOpt").querySelectorAll("[name=mvm]").forEach(i=>{i.checked=i.value===mode;if(i.value==="repl")i.disabled=!!r.bRec});$("mvCbox").hidden=mode!=="chain";$("mvCi").textContent=ok(r.C)?(isEmptyCell(r.cc)?"빈 시간":`${desc(r.cc)} 수업이 있음`):""}
-    const tA=ok(r.A)?mvTxt(r.A):"",tB=ok(r.B)?mvTxt(r.B):"";
+    const tA=ok(r.A)?mvTxt(r.A)+(tm(r.A.date,r.A.p)?` (${tm(r.A.date,r.A.p)})`:""):"",tB=ok(r.B)?mvTxt(r.B)+(tm(r.B.date,r.B.p)?` (${tm(r.B.date,r.B.p)})`:""):"";
     $("mvSum").innerHTML=r.err?`<span class="warn">${esc(r.err)}</span>`:r.m==="swap"?`<b>맞바꾸기</b> · ${esc(tA)} ${esc(desc(r.ca))} ↔ ${esc(tB)} ${esc(desc(r.cb))}`:r.m==="repl"?`<b>대체</b> · ${esc(tA)} ${esc(desc(r.ca))} → ${esc(tB)} (그 자리의 ${esc(desc(r.cb))}는 휴강, 원래 자리는 빈 시간)`:r.m==="chain"?`<b>이동</b> · ${esc(tA)} ${esc(desc(r.ca))} → ${esc(tB)}, 그 자리의 ${esc(desc(r.cb))} → ${esc(mvTxt(r.C))} (원래 자리는 빈 시간)`:`<b>이동</b> · ${esc(tA)} ${esc(desc(r.ca))} → ${esc(tB)} (원래 자리는 빈 시간)`;
     $("mvOk").disabled=!!r.err};
   ["mvAd","mvAp","mvBd","mvBp","mvCd","mvCp"].forEach(id=>{$(id).oninput=paint;$(id).onchange=paint});
@@ -4531,7 +4543,7 @@ function changeSheet(t,o){
   $("sheetBox").innerHTML=`<h2>${title}</h2>
     ${v.scope==="cell"?`<p class="note">고정 시간표: ${isEmptyCell(base)?"빈 칸":esc([base.subject,cellClass(base)?clsName(cellClass(base).data):base.clsName,base.room].filter(Boolean).join(" · "))}</p>`:`<p class="note">이 기간 동안 모든 교시에 적용합니다. 시험·행사·휴업일처럼 하루 전체 수업이 바뀔 때 쓰세요.</p>`}
     <div class="presets" id="cgType">${CHG_TYPES.filter(([k])=>v.scope==="cell"||k==="cancel").map(([k,l])=>`<button class="chip" type="button" data-t="${k}">${l}</button>`).join("")}</div>
-    ${v.scope==="cell"&&isNew&&!isEmptyCell(cellAt(t,v.d,v.p,v.from))?`<button class="btn mvgo" type="button" id="cgMv">↪ 다른 날짜 · 교시로 옮기기 · 맞바꾸기 <small>출석 · 진도 함께</small></button>`:""}
+    ${v.scope==="cell"&&isNew&&!isEmptyCell(cellAt(t,v.d,v.p,v.from))?`<button class="btn mvgo" type="button" id="cgMv">↪ 다른 날짜 · 시간으로 옮기기 · 맞바꾸기 <small>날짜 · 시간 한 번에 · 출석 · 진도 함께</small></button>`:""}
     <div class="presets" id="cgOnce"><button class="chip" type="button" data-o="1">이번 한 번만</button><button class="chip" type="button" data-o="0">기간 정하기</button></div>
     <div class="range" id="cgRange"><label class="lb" for="cgFrom">시작일<input class="fld" type="date" id="cgFrom"></label><label class="lb" for="cgTo">종료일<input class="fld" type="date" id="cgTo"></label></div>
     <p class="ttsum" id="cgCount"></p>
