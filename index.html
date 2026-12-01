@@ -2027,7 +2027,7 @@ em.pnfl{font-style:normal;font-size:.75rem;margin-left:4px}
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const APP_NAME="교사의 생활", APP_VERSION="5.95.0", APP_DATE="2026-10-29", APP_MAKER="물리공작소";
+const APP_NAME="교사의 생활", APP_VERSION="5.95.1", APP_DATE="2026-10-29", APP_MAKER="물리공작소";
 const OFFICIAL_URL="https://san2sul.github.io/teachers-life/";
 function isOfficial(){try{const h=location.hostname,pr=location.protocol;if(pr==="file:")return true;if(h==="san2sul.github.io")return location.pathname.startsWith("/teachers-life");return h==="localhost"||h==="127.0.0.1"||h==="[::1]"||/\.(test|localhost)$/.test(h)}catch(e){return true}}
 const AM_ICON={stu:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',att:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',obs:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',write:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',task:'<path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/>',sign:'<path d="M3 17c3-4 5-9 7-9s-1 8 2 8 3-4 5-4 2 3 4 3"/><path d="M3 21h18"/>'};
@@ -2039,6 +2039,7 @@ const AM_SEC=[{k:"ev",l:"평가",ic:"task",subs:[["m","task","평가 점수"],["
   {k:"rec",l:"기록",ic:"write",subs:[["w","stu","생활 기록"],["w","meet","업무 기록"],["w","day","일상 기록"]]},
   {k:"stu",l:"학생 정보",ic:"stu",subs:[["s","stu","학생 정보"]]}];
 const VERSIONS=[
+  {v:"5.95.1",date:"2026-12-01",items:["빈 시간 칸의 수업 변동을 둘로 나눔: ‘보강 들어감’(다른 선생님 수업에 내가 대신 들어감 — 기본은 출석 없음, 받으려면 ‘이 반 출석도 받음’) · ‘추가 수업’(내 수업을 한 시간 더 함 — 출석 대상). 오늘 화면에는 ‘보강 들어감 · 반’으로 보이고 ‘출석 체크 안 함’은 붙지 않음", "하루 전체 변동은 ‘대체 · 수업 없음 (학사일정)’: 행사 · 자율 · 창체 · 진로 · 봉사 · 시험 등으로 대체되면 ‘대체 · 창체’처럼, 휴업일 · 방학은 ‘수업 없음’으로 보임. 사유를 단추로 고름"]},
   {v:"5.95.0",date:"2026-12-01",items:["수업 변동을 학교에서 쓰는 세 가지로 정리: 교환(다른 선생님과 수업 시간을 바꿈 — 이 시간엔 그 선생님, 나는 고른 날짜 · 시간에 같은 반으로) · 보강(다른 선생님이 내 수업에 대신 들어옴) · 대체(다른 수업 · 활동으로 바뀜). 빈 시간 칸은 ‘보강 들어감 · 추가 수업’, 하루 전체는 ‘수업 없음(학사일정)’. ‘휴강 · 결강 · 맞바꾸기’라는 말은 쓰지 않음", "고침: 시간표에서 수업 변경으로 표시한 시간을 여전히 원래 수업으로 보고 ‘출석 체크 안 함’을 띄우던 것 — 교환 · 보강 · 대체한 시간은 내 수업이 열리지 않는 것으로 보고 출석 체크 · 알림 · 지금 수업 카드 · 수업 흐름 · 진도 · 남은 차시에서 모두 뺌. 오늘 화면에는 ‘대체 · 사유’처럼 보임", "‘이 시간에 내 수업이 열리는가’를 한 곳에서만 판단하고 모든 화면이 그 답을 따름. 대체인데 장소만 바뀌었거나 내가 다른 반을 가르치면 ‘그래도 이 시간에 내가 들어가 수업함’을 골라 출석 대상으로", "시간표 칸 창: ‘↔ 수업 교환(나는 다른 날짜 · 시간에 들어감)’ · ‘수업 변동(교환 · 보강 · 대체)’. 출석 체크의 ‘휴강 · 결강 처리’는 ‘수업 안 함 처리’(교환 · 보강 · 대체 · 학교 행사 · 시험)로"]},
   {v:"5.94.1",date:"2026-12-01",items:["수업 옮기기 · 맞바꾸기를 날짜와 시간 한 번에: 시간표 칸 창에 ‘↪ 다른 날짜 · 시간으로 옮기기 · 맞바꾸기’를 바로 둠(수업 변동 창을 거치지 않음)", "옮길 날짜를 고르면 그날의 교시가 시간 단추(1교시 09:00 · 빈 시간 / 수업 이름)로 나와 한 번 눌러 자리를 정함. 교시 고르기에도 시작 시각이 함께 나오고, 아래 요약에 옮겨 갈 시각(예: 10:00~10:50)까지 보임", "차 있는 시간을 고르면 예전처럼 맞바꾸기 · 그 수업 휴강 · 그 수업도 다른 자리로를 고름(밀려난 수업의 자리도 시간 단추로)"]},
   {v:"5.94.0",date:"2026-11-15",items:["카카오톡으로 보내기(연락 → 골라 연락): ‘💬 카카오톡 단톡방에’는 글을 한 번 공유 — 카카오톡이 열리면 단톡방을 고름. ‘💬 카카오톡 개인톡’은 고른 사람마다 이름이 들어간 글을 한 명씩 공유 — 그 사람과의 대화방을 고름. 전화번호가 없어도 됨(선생님 카카오톡 계정으로 보냄)", "공유가 안 되는 기기(컴퓨터 등)에서는 글을 복사해 두니 카카오톡에 붙여 넣기", "고침(아이폰): 키보드를 닫은 뒤 아래 메뉴 줄이 화면 가운데로 떠올라 멈추고 화면을 가리던 것 — 아이폰이 화면 틀을 줄인 채 두는 문제를 앱이 알아채 메뉴 줄을 보이는 화면 맨 아래로 다시 붙임. 글을 쓰는 동안(키보드가 떠 있는 동안)은 아래 메뉴를 숨김", "고침(아이폰): 같은 까닭으로 창(과제 · 기록 쓰기 등)이 화면 위쪽에 반만 보이던 것 — 보이는 영역에 다시 맞춤"]},
@@ -4234,7 +4235,7 @@ function renderTT(){try{renderTermNote()}catch(e){}
       let badge="";
       if(info&&info.s){const n=info.cl.data.roster.length,pr=info.cl.data.roster.filter(([id])=>info.s.p[id]).length;badge=`<i class="ck${pr<n?" ab":""}">${pr}/${n}</i>`}
       const mm=hasNote(t,d,r.p,date)?'<i class="mm">메모</i>':"";
-      const cgb=cg?`<i class="cgb">${cg.mv?(mvMode(mvPair(cg))==="repl"&&cg.mv==="b"?"대체":"교환"):cg.act?"행사":cg.sw!=null?"요일":cg.type==="add"?"보강 들어감":chgHeld(cg)?"변동":"대체"}</i>`:"";
+      const cgb=cg?`<i class="cgb">${cg.mv?(mvMode(mvPair(cg))==="repl"&&cg.mv==="b"?"대체":"교환"):cg.act?"행사":cg.sw!=null?"요일":cg.type==="add"?chgName(cg):chgHeld(cg)?"변동":chgName(cg)}</i>`:"";
       h+=`<td><button class="tc${nowCell?" now":""}${special[d]?" spc":""}${cg?" chg":""}" type="button" data-d="${d}" data-p="${r.p}">${tm}${cgb}<b>${esc(c.subject||"—")}</b><span>${esc(cl?clsName(cl.data):(c.clsName||""))}</span><span class="rm">${esc(c.room)}</span>${badge}${mm}${evb}</button></td>`;
     });
     h+="</tr>";
@@ -4401,9 +4402,10 @@ function editCell(t,d,p){
   setTimeout(()=>$("ceSub").focus(),50);
 }
 /* ---------- 수업 변동 (1회 또는 기간, 학사일정 반영) ---------- */
-const CHG_TYPES=[["xchg","교환"],["cover","보강"],["change","대체"],["cancel","수업 없음"],["add","보강 들어감 · 추가 수업"]];
-const CHG_HINT={xchg:"이 시간엔 다른 선생님이 들어가고, 나는 그 선생님 시간에 들어갑니다(아래에서 날짜 · 시간을 고릅니다)",cover:"다른 선생님이 내 수업에 대신 들어옵니다 — 내 출석 체크는 없습니다",change:"다른 수업이나 활동으로 바뀝니다 — 원래 수업은 열리지 않습니다",cancel:"시험 · 행사 · 휴업일처럼 그날 수업이 없습니다",add:"빈 시간에 다른 선생님 수업에 대신 들어가거나 수업을 더 합니다"};
-const CHG_REASONS=["중간고사","기말고사","체육대회","현장체험학습","학교 행사","수업 교환","보강","출장","연수","재량휴업일","기타"];
+const CHG_TYPES=[["xchg","교환"],["cover","보강"],["change","대체"],["cancel","대체 · 수업 없음 (학사일정)"],["coverin","보강 들어감"],["add","추가 수업"]];
+const CHG_HINT={xchg:"이 시간엔 다른 선생님이 들어가고, 나는 그 선생님 시간에 들어갑니다(아래에서 날짜 · 시간을 고릅니다)",cover:"다른 선생님이 내 수업에 대신 들어옵니다 — 내 출석 체크는 없습니다",change:"다른 수업이나 활동으로 바뀝니다 — 원래 수업은 열리지 않습니다",cancel:"학사일정으로 그날 수업이 행사 · 자율 · 창체 · 진로 · 봉사 · 시험 등으로 대체되거나(대체) 휴업일처럼 수업이 없습니다 — 아래 사유에 적으면 그대로 보입니다",coverin:"다른 선생님 수업에 내가 대신 들어갑니다 — 기본은 출석 없음(받으려면 아래에서 고름)",add:"내 수업을 한 시간 더 합니다 — 출석을 받습니다"};
+const CHG_DAYWHY=["행사","자율","창체","진로","봉사","중간고사","기말고사","체육대회","현장체험학습","재량휴업일"];
+const CHG_REASONS=["중간고사","기말고사","체육대회","현장체험학습","학교 행사","자율","창체","진로","봉사","수업 교환","보강","출장","연수","재량휴업일","기타"];
 function normChg(list){return(Array.isArray(list)?list:[]).filter(c=>c&&/^\d{4}-\d{2}-\d{2}$/.test(c.from||"")).map(c=>({id:String(c.id||uid()),scope:c.scope==="day"?"day":"cell",d:Math.max(0,Math.min(4,+c.d||0)),p:Math.max(1,Math.min(7,+c.p||1)),from:c.from,to:/^\d{4}-\d{2}-\d{2}$/.test(c.to||"")&&c.to>=c.from?c.to:c.from,type:["change","cancel","add"].includes(c.type)?c.type:"change",subject:String(c.subject||""),clsId:String(c.clsId||""),clsName:String(c.clsName||""),room:String(c.room||""),reason:String(c.reason||""),created:+c.created||0,...(c.g?{g:String(c.g)}:{}),...(c.act?{act:true}:{}),...(c.sw!=null&&c.sw!==""&&+c.sw>=0&&+c.sw<=4?{sw:+c.sw}:{}),...(c.wk?{wk:true}:{}),...(["a","b","c"].includes(c.mv)?{mv:c.mv}:{})}))}
 const wdOf=date=>{const[y,m,dd]=date.split("-").map(Number);return(new Date(y,m-1,dd).getDay()+6)%7};
 /* 이 날짜·교시에 걸린 변동 (나중에 만든 것이 우선) */
@@ -4418,10 +4420,10 @@ const isEmptyCell=c=>!c||(!c.subject&&!c.clsId&&!c.clsName&&!c.room);
 /* 5.94.2: 수업 변동의 뜻 — ‘이 시간에 내 수업이 열리는가(출석을 받는가)’를 한 곳에서만 정함.
    휴강·결강 → 아님 / 보강·추가 · 옮겨 온 수업(맞바꾸기 등) → 함 / ‘수업 변경’ → 원래 수업은 열리지 않음(다른 수업이 들어감) — 선생님이 ‘이 시간에 내가 수업함’을 고른 때만 함 */
 /* 5.95: 학교에서 수업이 바뀌는 경우는 세 가지 — 교환(다른 선생님과 시간을 바꿈) · 보강(다른 선생님이 내 수업에 대신 들어옴) · 대체(다른 수업 · 활동으로 바뀜). 하루 전체는 ‘수업 없음(학사일정)’ */
-function chgName(cg){if(!cg)return"";if(cg.mv)return"수업 교환";if(cg.kind==="cover")return"보강";if(cg.type==="cancel"){if(cg.scope==="day")return"수업 없음";if(cg.kind==="repl")return"대체";const w=String(cg.reason||"");return /교환|맞바꾸기/.test(w)?"수업 교환":/보강|결강/.test(w)?"보강":"대체"}if(cg.type==="change"){const w=String(cg.reason||"");return cg.held?"대체":/교환|맞바꾸기/.test(w)?"수업 교환":/보강/.test(w)?"보강":"대체"}if(cg.type==="add")return"보강 들어감 · 추가";return"수업 변동"}
+function chgName(cg){if(!cg)return"";if(cg.mv)return"수업 교환";if(cg.kind==="cover")return"보강";if(cg.type==="cancel"){if(cg.scope==="day")return /휴업|방학|휴일/.test(String(cg.reason||""))?"수업 없음":"대체";if(cg.kind==="repl")return"대체";const w=String(cg.reason||"");return /교환|맞바꾸기/.test(w)?"수업 교환":/보강|결강/.test(w)?"보강":"대체"}if(cg.type==="change"){const w=String(cg.reason||"");return cg.held?"대체":/교환|맞바꾸기/.test(w)?"수업 교환":/보강/.test(w)?"보강":"대체"}if(cg.type==="add")return cg.kind==="coverin"||(cg.kind==null&&/보강/.test(String(cg.reason||"")))?"보강 들어감":"추가 수업";return"수업 변동"}
 function chgRsn(cg){return String(cg&&cg.reason||"").replace(/수업\s*맞바꾸기|맞바꾸기/g,"수업 교환").replace(/휴강\s*·?\s*|결강\s*·?\s*/g,"").trim()}
 function chgWhy(cg){const n=chgName(cg),w=chgRsn(cg);return w&&w!==n?(w.startsWith(n)?w:`${n} · ${w}`):n}
-function chgHeld(cg){if(!cg)return true;if(cg.type==="cancel")return false;if(cg.type==="change"&&!cg.act&&!cg.mv)return cg.held===true;return true}
+function chgHeld(cg){if(!cg)return true;if(cg.type==="cancel")return false;if(cg.type==="add"&&(cg.kind==="coverin"||(cg.kind==null&&/보강/.test(String(cg.reason||"")))))return cg.held===true;if(cg.type==="change"&&!cg.act&&!cg.mv)return cg.held===true;return true}
 function slotHeld(t,d,p,date){if(!t||!date)return true;return chgHeld(chgAt(t,d,p,date))}
 function cellAt(t,d,p,date){
   const base=t.cells[d+"-"+p]||null;
@@ -4551,12 +4553,12 @@ function changeSheet(t,o){
   const v={...c};const base=v.scope==="day"?null:t.cells[v.d+"-"+v.p];
   /* 5.95: 화면의 종류(교환 · 보강 · 대체 · 수업 없음 · 보강 들어감) ↔ 저장 형식 */
   const hasLesson=v.scope==="cell"&&!isEmptyCell(base);
-  const uiT=v.kind==="cover"?"cover":(v.type==="cancel"&&v.scope==="cell")?"change":v.type;
+  const uiT=v.kind==="cover"?"cover":(v.type==="cancel"&&v.scope==="cell")?"change":(v.type==="add"&&chgName(v)==="보강 들어감")?"coverin":(isNew&&v.type==="add")?"coverin":v.type;
   const title=v.scope==="day"?`${fmtDateW(v.from)} 수업 변동`:`${DAYS[v.d]}요일 ${v.p}교시 수업 변동`;
   $("sheetBox").innerHTML=`<h2>${title}</h2>
     ${v.scope==="cell"?`<p class="note">고정 시간표: ${isEmptyCell(base)?"빈 칸":esc([base.subject,cellClass(base)?clsName(cellClass(base).data):base.clsName,base.room].filter(Boolean).join(" · "))}</p>`:`<p class="note">이 기간 동안 모든 교시에 적용합니다. 시험·행사·휴업일처럼 하루 전체 수업이 바뀔 때 쓰세요.</p>`}
-    <div class="presets" id="cgType">${CHG_TYPES.filter(([k])=>v.scope==="day"?k==="cancel":hasLesson?(k==="cover"||k==="change"||(k==="xchg"&&isNew)):k==="add").map(([k,l])=>`<button class="chip" type="button" data-t="${k}">${l}</button>`).join("")}</div>
-    <p class="note" id="cgHint"></p>
+    <div class="presets" id="cgType">${CHG_TYPES.filter(([k])=>v.scope==="day"?k==="cancel":hasLesson?(k==="cover"||k==="change"||(k==="xchg"&&isNew)):(k==="coverin"||k==="add")).map(([k,l])=>`<button class="chip" type="button" data-t="${k}">${l}</button>`).join("")}</div>
+    <p class="note" id="cgHint"></p>${v.scope==="day"?`<div class="presets" id="cgDayWhy">${CHG_DAYWHY.map(w=>`<button class="chip" type="button" data-dw="${w}">${w}</button>`).join("")}</div>`:""}
     <div class="presets" id="cgOnce"><button class="chip" type="button" data-o="1">이번 한 번만</button><button class="chip" type="button" data-o="0">기간 정하기</button></div>
     <div class="range" id="cgRange"><label class="lb" for="cgFrom">시작일<input class="fld" type="date" id="cgFrom"></label><label class="lb" for="cgTo">종료일<input class="fld" type="date" id="cgTo"></label></div>
     <p class="ttsum" id="cgCount"></p>
@@ -4564,8 +4566,8 @@ function changeSheet(t,o){
       <label class="lb" for="cgSub"><span id="cgSubL">과목</span><input class="fld" id="cgSub" list="dlSub2" autocomplete="off"></label>
       <label class="lb" for="cgCls">학급<select class="fld" id="cgCls"><option value="">학급 없음</option>${perList().map(x=>`<option value="${esc(x.id)}">${esc(clsName(x.data))}</option>`).join("")}</select></label>
       <label class="lb" for="cgRoom">강의실<input class="fld" id="cgRoom" list="dlRoom2" autocomplete="off"></label>
-      <div class="cgheld" id="cgHeldBox"><p class="note">‘대체’는 <b>원래 수업이 이 시간에 열리지 않는다</b>는 뜻입니다(다른 수업 · 활동이 들어감) — 출석 체크 · 결석 알림 · 진도 · 수업 흐름에서 뺍니다. 무엇으로 바뀌는지는 적지 않아도 됩니다.</p>
-        <label class="chk"><input type="checkbox" id="cgHeld"><span>그래도 이 시간에 <b>내가 들어가 수업함</b>(장소만 바뀜 · 내가 다른 반을 가르침) — 출석을 받습니다</span></label></div>
+      <div class="cgheld" id="cgHeldBox"><p class="note" id="cgHeldNote">‘대체’는 <b>원래 수업이 이 시간에 열리지 않는다</b>는 뜻입니다(다른 수업 · 활동이 들어감) — 출석 체크 · 결석 알림 · 진도 · 수업 흐름에서 뺍니다. 무엇으로 바뀌는지는 적지 않아도 됩니다.</p>
+        <label class="chk"><input type="checkbox" id="cgHeld"><span id="cgHeldT">그래도 이 시간에 <b>내가 들어가 수업함</b>(장소만 바뀜 · 내가 다른 반을 가르침) — 출석을 받습니다</span></label></div>
       <datalist id="dlSub2">${[...new Set(S.tt.list.flatMap(x=>Object.values(x.cells).map(y=>y.subject)).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
       <datalist id="dlRoom2">${[...new Set(S.tt.list.flatMap(x=>Object.values(x.cells).map(y=>y.room)).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
     </div>
@@ -4583,8 +4585,8 @@ function changeSheet(t,o){
   let paint=()=>{
     $("cgType").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===type));
     $("cgOnce").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.o==="1")===once));
-    $("cgBody").hidden=type==="cancel"||type==="cover"||type==="xchg";if($("cgHeldBox"))$("cgHeldBox").hidden=type!=="change";
-    $("cgHint").textContent=CHG_HINT[type]||"";$("cgSubL").textContent=type==="change"?"무엇으로 (과목 · 활동, 선택)":"과목";
+    $("cgBody").hidden=type==="cancel"||type==="cover"||type==="xchg";if($("cgHeldBox"))$("cgHeldBox").hidden=type!=="change"&&type!=="coverin";if($("cgHeldNote"))$("cgHeldNote").hidden=type!=="change";if($("cgDayWhy"))$("cgDayWhy").hidden=type!=="cancel";
+    $("cgHint").textContent=CHG_HINT[type]||"";if($("cgHeldT"))$("cgHeldT").innerHTML=type==="coverin"?"이 반 <b>출석도 받음</b>(기본은 받지 않음)":"그래도 이 시간에 <b>내가 들어가 수업함</b>(장소만 바뀜 · 내가 다른 반을 가르침) — 출석을 받습니다";$("cgSubL").textContent=type==="change"?"무엇으로 (과목 · 활동, 선택)":"과목";
     $("cgTo").disabled=once;if(once)$("cgTo").value=$("cgFrom").value;
     const f=$("cgFrom").value,to=$("cgTo").value;
     if(!f||!to||to<f){$("cgCount").textContent="날짜를 확인하세요";return}
@@ -4592,6 +4594,7 @@ function changeSheet(t,o){
     const n=v.scope==="day"?countDates(f,to,null):countDates(f,to,v.d);
     $("cgCount").textContent=v.scope==="day"?`${f===to?fmtDateW(f):`${fmtDate(f)}~${fmtDate(to)}`} 모든 수업 · ${n}일`:once?`${fmtDateW(f)} ${v.p}교시 한 번`:`${fmtDate(f)}~${fmtDate(to)} 매주 ${DAYS[v.d]}요일 ${v.p}교시 · ${n}회`;
   };
+  if($("cgDayWhy"))$("cgDayWhy").querySelectorAll("[data-dw]").forEach(b=>b.onclick=()=>{$("cgWhy").value=b.dataset.dw;$("cgDayWhy").querySelectorAll("[data-dw]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("cgType").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(b.dataset.t==="xchg")return mvSheet(t,{date:$("cgFrom").value||v.from,p:v.p});type=b.dataset.t;paint()});
   $("cgOnce").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{once=b.dataset.o==="1";if(!once&&$("cgTo").value===$("cgFrom").value)$("cgTo").value=addDays($("cgFrom").value,v.scope==="day"?2:28);paint()});
   $("cgFrom").oninput=paint;$("cgTo").oninput=paint;paint();
@@ -4602,11 +4605,11 @@ function changeSheet(t,o){
     if(!f||!to||to<f)return err("날짜를 확인하세요.");
     if(v.scope==="cell"&&!countDates(f,to,v.d))return err(`그 기간에 ${DAYS[v.d]}요일이 없습니다.`);
     const x=S.list.find(y=>y.id===$("cgCls").value);
-    if(type==="add"&&!$("cgSub").value.trim()&&!x)return err("과목이나 학급을 넣어 주세요.");
+    if((type==="add"||type==="coverin")&&!$("cgSub").value.trim()&&!x)return err("과목이나 학급을 넣어 주세요.");
     const off=type==="cancel"||type==="cover"||(type==="change"&&!$("cgSub").value.trim()&&!x&&!$("cgRoom").value.trim()&&!($("cgHeld")&&$("cgHeld").checked));
-    Object.assign(v,{type:off?"cancel":type,from:f,to,subject:off?"":$("cgSub").value.trim(),clsId:off?"":(x?x.id:""),clsName:off?"":(x?x.data.cls:""),room:off?"":$("cgRoom").value.trim(),reason:$("cgWhy").value.trim()});
-    if(type==="cover")v.kind="cover";else if(type==="change"&&off)v.kind="repl";else delete v.kind;
-    if(v.type==="change")v.held=!!($("cgHeld")&&$("cgHeld").checked);else delete v.held;
+    Object.assign(v,{type:off?"cancel":type==="coverin"?"add":type,from:f,to,subject:off?"":$("cgSub").value.trim(),clsId:off?"":(x?x.id:""),clsName:off?"":(x?x.data.cls:""),room:off?"":$("cgRoom").value.trim(),reason:$("cgWhy").value.trim()});
+    if(type==="cover")v.kind="cover";else if(type==="change"&&off)v.kind="repl";else if(type==="coverin")v.kind="coverin";else if(type==="add")v.kind="extra";else delete v.kind;
+    if(v.type==="change"||type==="coverin")v.held=!!($("cgHeld")&&$("cgHeld").checked);else delete v.held;
     if(v.scope==="day")v.d=wdOf(f);
     if(!t.chg)t.chg=[];
     const i=t.chg.findIndex(y=>y.id===v.id);if(i>=0)t.chg[i]=v;else t.chg.push(v);
@@ -10353,6 +10356,7 @@ function todayLessons(date){
       if(!c){if(cg&&cg.type==="cancel"&&base)out.push({start:r.start,end:r.end,title:`${r.p}교시 ${base.subject||""}`.trim(),cancel:true,why:chgWhy(cg),menu:()=>changeSheet(t,{id:cg.id})});return}
       if(!c.subject&&!c.clsId&&!c.clsName)return;
       const cl=cellClass(c),info=cellSession(t,d,r.p,date);
+      if(cg&&cg.type==="add"&&!chgHeld(cg)&&!(info&&info.s)){out.push({start:r.start,end:r.end,title:`${r.p}교시 ${c.subject||""}`.trim(),act:true,sub:[chgName(cg),cl?clsName(cl.data):c.clsName].filter(Boolean).join(" · "),go:()=>cellMenu(t,d,r.p,date),menu:()=>cellMenu(t,d,r.p,date)});return}
       if(cg&&!chgHeld(cg)&&!(info&&info.s)){out.push({start:r.start,end:r.end,title:`${r.p}교시 ${(base&&base.subject)||c.subject||""}`.trim(),cancel:true,chgOff:true,why:chgWhy(cg),menu:()=>cellMenu(t,d,r.p,date)});return}
       out.push({start:r.start,end:r.end,title:`${r.p}교시 ${c.subject||""}`.trim(),room:c.room||"",cl,s:info&&info.s,src:`${t.id}:${d}:${r.p}`,chg:!!cg,go:cl?()=>startCellAttendance(t,d,r.p,date):()=>cellMenu(t,d,r.p,date),menu:()=>cellMenu(t,d,r.p,date)})});
   }
@@ -11044,7 +11048,7 @@ function ttDayHTML(t,days,di,td,nowM){
     if(info&&info.s){const n=info.cl.data.roster.length,ab=sesAbs(info.cl,info.s).length;st=sesOn(info.s)?`<em class="${ab?"ab":"ok"}">출석 ${n-ab}/${n}${ab?` · 결석 ${ab}`:""}</em>`:`<em class="ab">${esc(sesOff(info.s))}</em>`}
     else if(cl&&!chgHeld(cg))st=`<em>${esc(chgName(cg))} · 출석 없음</em>`;
     else if(cl)st=date<td||(date===td&&nowM>=toMin(r.end))?`<em class="ab">체크 안 함</em>`:`<em>체크 전</em>`;
-    const tags=[cg?(cg.mv?(mvMode(mvPair(cg))==="repl"&&cg.mv==="b"?"대체":"교환"):cg.act?"행사":cg.sw!=null?"요일":cg.type==="add"?"보강 들어감":chgHeld(cg)?"변동":"대체"):"",hasNote(t,d,r.p,date)?"메모":""].filter(Boolean).map(x=>`<i class="dtag">${x}</i>`).join("");
+    const tags=[cg?(cg.mv?(mvMode(mvPair(cg))==="repl"&&cg.mv==="b"?"대체":"교환"):cg.act?"행사":cg.sw!=null?"요일":cg.type==="add"?chgName(cg):chgHeld(cg)?"변동":chgName(cg)):"",hasNote(t,d,r.p,date)?"메모":""].filter(Boolean).map(x=>`<i class="dtag">${x}</i>`).join("");
     h+=`<button class="tc drow${live?" now":""}${cg?" chg":""}" type="button" data-d="${d}" data-p="${r.p}">${tm}<span class="dbody"><b>${esc(c.subject||"—")}${tags}</b><small>${esc(cl?clsName(cl.data):(c.clsName||""))}${c.room?" · "+esc(c.room):""}</small></span>${st}</button>`;
   });
   try{const last=rows[rows.length-1].end;h+=`<button class="lc drow dgap" type="button" data-date="${date}" data-slot="after"><span class="dtm"><b>방과 후</b><small>${last}~</small></span><span class="dbody">${gapCellHTML(t,"after",date,'<span class="dmuted">＋ 활동 · 일정 넣기</span>')}</span></button>`}catch(e){}
